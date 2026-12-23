@@ -136,9 +136,7 @@ h1{font-size:var(--text-hero,6rem);font-weight:750;line-height:1.04;letter-spaci
 .avatar-stage{display:block;width:100%;padding:0;border:0;cursor:pointer;position:relative;overflow:hidden;text-align:initial}
 .avatar-stage img{animation:none!important;transform:none!important;transition:none}
 .avatar-stage::after{display:none}
-.avatar-atlas{display:none;position:absolute;inset:0;width:100%;height:100%;background-repeat:no-repeat;background-size:300% 300%;pointer-events:none}
-.avatar-stage.show-atlas .avatar-atlas{display:block}
-.avatar-stage.show-atlas .avatar-original{visibility:hidden}
+.avatar-atlas{display:block;position:absolute;inset:0;width:100%;height:100%;background-repeat:no-repeat;background-size:300% 300%;pointer-events:none;opacity:0;z-index:1;transition-property:opacity;transition-duration:180ms;transition-timing-function:cubic-bezier(.22,.61,.36,1)}
 .avatar-atlas[data-frame="0"]{background-position:0 0}
 .avatar-atlas[data-frame="1"]{background-position:50% 0}
 .avatar-atlas[data-frame="2"]{background-position:100% 0}
