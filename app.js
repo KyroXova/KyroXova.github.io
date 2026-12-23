@@ -41,5 +41,6 @@ if(gallery){
   gallery.showModal();$('gallery-close').focus();
  }));
  $('gallery-close').addEventListener('click',()=>gallery.close());
+ gallery.addEventListener('keydown',e=>{if(e.key==='Escape'&&gallery.open){e.preventDefault();gallery.close();}});
  gallery.addEventListener('close',()=>{ $('gallery-image').removeAttribute('src');if(galleryOpener)galleryOpener.focus();galleryOpener=null; });
 }
