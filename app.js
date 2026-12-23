@@ -32,68 +32,126 @@ document.querySelectorAll('img.official-buildscape').forEach(img=>{
  img.addEventListener('error',fallback);
  if(img.complete&&img.naturalWidth===0)fallback();
 });
-// Frame-based 3D render atlas. The original approved avatar remains the idle image.
-const avatarStage=$('avatar-stage'),avatarAtlas=$('avatar-atlas');
+// Deliberate 3D-rendered gestures. The original image is always the quiet idle pose.
+const avatarStage=$('avatar-stage');
+const spriteLayers=[$('avatar-atlas-a'),$('avatar-atlas-b')];
 const greetingStatus=$('avatar-announcement');
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const spriteUrl='assets/mascot-atlas.webp?v=9.2';
-const frames={
- blink:[[1,120],[2,100],[1,100],[0,110]],
- curious:[[1,130],[3,460],[1,140],[8,180]],
- greeting:[[1,160],[4,170],[5,290],[6,240],[5,260],[6,240],[7,480],[8,230]]
-};
-let atlasReady=false,frameTimer=null,idleTimer=null,pose='idle',generation=0;
+const FADE=180, DWELL=450, COOLDOWN=1400, QUIET=30000;
+const greetingArc=[[4,400],[5,750],[6,470],[8,280]];
+let atlasReady=false,pose='idle',front=-1,transitioning=false,hovered=false;
+let pendingGreeting=false,cooldownUntil=0,serial=0;
+let stepTimer=null,fadeTimer=null,dwellTimer=null,idleTimer=null;
 const preload=new Image();
-function restoreIdle(){
- generation++;
- clearTimeout(frameTimer);
- frameTimer=null;
- pose='idle';
- avatarStage.dataset.pose='idle';
- avatarStage.classList.remove('show-atlas');
- avatarAtlas.dataset.frame='0';
- greetingStatus.textContent='';
+function setPose(name){pose=name;avatarStage.dataset.pose=name;}
+function clearTimers(){
+ clearTimeout(stepTimer);clearTimeout(fadeTimer);clearTimeout(dwellTimer);clearTimeout(idleTimer);
+ stepTimer=fadeTimer=dwellTimer=idleTimer=null;
 }
-function playPose(name){
- if(!frames[name])return;
- if(name!=='greeting'&&pose!=='idle')return;
- if(name==='greeting'&&pose==='greeting')return;
- restoreIdle();
- pose=name;
- avatarStage.dataset.pose=name;
- if(name==='greeting')greetingStatus.textContent='Kyro says hello!';
- const cycle=generation;
- if(reducedMotion.matches||!atlasReady){
-  if(name==='greeting')frameTimer=setTimeout(restoreIdle,1600);else restoreIdle();
-  return;
- }
- avatarStage.classList.add('show-atlas');
- let index=0;
- function step(){
-  if(cycle!==generation||document.hidden)return restoreIdle();
-  if(index>=frames[name].length)return restoreIdle();
-  const [frame,duration]=frames[name][index++];
-  avatarAtlas.dataset.frame=String(frame);
-  frameTimer=setTimeout(step,duration);
- }
- step();
+function hideLayers(){
+ spriteLayers.forEach(layer=>{layer.style.transitionDuration='0ms';layer.style.opacity='0';layer.style.zIndex='1';});
+ front=-1;
+ transitioning=false;
 }
-function scheduleIdle(){
+function cancelAndReset(){
+ serial++;clearTimers();hideLayers();pendingGreeting=false;
+ setPose('idle');greetingStatus.textContent='';
+}
+function fadeTo(frame,duration,done){
+ const previous=front, ticket=serial;
+ transitioning=true;
+ if(frame===null&&previous===-1){transitioning=false;done();return;}
+ if(frame===null){
+  spriteLayers[previous].style.transitionDuration=duration+'ms';
+  spriteLayers[previous].style.opacity='0';
+ }else{
+  const next=previous===0?1:0, layer=spriteLayers[next];
+  // Keep the old image fully visible underneath until the new frame finishes fading in.
+  layer.style.transitionDuration='0ms';layer.style.opacity='0';layer.style.zIndex='2';
+  if(previous!==-1)spriteLayers[previous].style.zIndex='1';
+  layer.dataset.frame=String(frame);
+  void layer.offsetWidth;
+  layer.style.transitionDuration=duration+'ms';layer.style.opacity='1';
+  front=next;
+ }
+ fadeTimer=setTimeout(()=>{
+  if(ticket!==serial)return;
+  transitioning=false;fadeTimer=null;
+  if(previous!==-1){spriteLayers[previous].style.transitionDuration='0ms';spriteLayers[previous].style.opacity='0';}
+  if(frame===null)front=-1;
+  done();
+ },duration+20);
+}
+function finishIdle(){
+ setPose('idle');greetingStatus.textContent='';
+ if(pendingGreeting&&Date.now()>=cooldownUntil){pendingGreeting=false;startGreeting();return;}
+ pendingGreeting=false;scheduleQuietBlink();
+}
+function settleToIdle(){
+ setPose('settling');
+ fadeTo(null,FADE,finishIdle);
+}
+function beginCuriosity(){
+ if(pose!=='idle'||!hovered||!atlasReady||reducedMotion.matches||Date.now()<cooldownUntil)return;
  clearTimeout(idleTimer);
- if(reducedMotion.matches||!atlasReady||document.hidden)return;
- idleTimer=setTimeout(()=>{if(pose==='idle')playPose('blink');scheduleIdle();},8200);
+ setPose('curiosity-enter');
+ fadeTo(3,FADE,()=>{
+  if(pendingGreeting){pendingGreeting=false;startGreeting();}
+  else if(hovered)setPose('curious');
+  else settleToIdle();
+ });
+}
+function startGreeting(){
+ if(document.hidden||Date.now()<cooldownUntil)return;
+ clearTimeout(dwellTimer);clearTimeout(idleTimer);
+ setPose('greeting');greetingStatus.textContent='Kyro says hello!';
+ const ticket=serial;
+ function complete(){
+  if(ticket!==serial)return;
+  cooldownUntil=Date.now()+COOLDOWN;
+  finishIdle();
+ }
+ if(reducedMotion.matches||!atlasReady){stepTimer=setTimeout(complete,1800);return;}
+ let index=0;
+ function nextPose(){
+  if(ticket!==serial)return;
+  if(index===greetingArc.length){fadeTo(null,FADE,complete);return;}
+  const [frame,hold]=greetingArc[index++];
+  fadeTo(frame,FADE,()=>{stepTimer=setTimeout(nextPose,hold);});
+ }
+ nextPose();
+}
+function requestGreeting(){
+ if(document.hidden||pose==='greeting'||Date.now()<cooldownUntil)return;
+ if(transitioning||pose==='blink'||pose==='settling'){pendingGreeting=true;return;}
+ pendingGreeting=false;startGreeting();
+}
+function scheduleQuietBlink(){
+ clearTimeout(idleTimer);
+ if(!atlasReady||reducedMotion.matches||document.hidden)return;
+ idleTimer=setTimeout(()=>{
+  if(pose!=='idle'||hovered||Date.now()<cooldownUntil){scheduleQuietBlink();return;}
+  setPose('blink');
+  fadeTo(2,75,()=>{stepTimer=setTimeout(()=>fadeTo(null,75,finishIdle),90);});
+ },QUIET);
 }
 preload.onload=()=>{
  if(preload.naturalWidth!==preload.naturalHeight||preload.naturalWidth<300||preload.naturalWidth%3!==0)return;
- avatarAtlas.style.backgroundImage='url("'+spriteUrl+'")';
- atlasReady=true;
- avatarStage.dataset.atlasReady='true';
- scheduleIdle();
+ spriteLayers.forEach(layer=>{layer.style.backgroundImage='url("'+spriteUrl+'")';});
+ atlasReady=true;avatarStage.dataset.atlasReady='true';scheduleQuietBlink();
 };
-preload.onerror=()=>{atlasReady=false;avatarStage.dataset.atlasReady='false';restoreIdle();};
+preload.onerror=()=>{atlasReady=false;avatarStage.dataset.atlasReady='false';cancelAndReset();};
 preload.src=spriteUrl;
-avatarStage.addEventListener('click',()=>playPose('greeting'));
-avatarStage.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'&&!reducedMotion.matches)playPose('curious');});
-avatarStage.addEventListener('focus',()=>{if(avatarStage.matches(':focus-visible')&&!reducedMotion.matches)playPose('curious');});
-reducedMotion.addEventListener('change',()=>{restoreIdle();scheduleIdle();});
-document.addEventListener('visibilitychange',()=>{restoreIdle();scheduleIdle();});
+avatarStage.addEventListener('click',requestGreeting);
+avatarStage.addEventListener('pointerenter',event=>{
+ if(event.pointerType!=='mouse'||hovered)return;
+ hovered=true;clearTimeout(dwellTimer);
+ if(pose==='idle'&&!reducedMotion.matches)dwellTimer=setTimeout(beginCuriosity,DWELL);
+});
+avatarStage.addEventListener('pointerleave',()=>{
+ hovered=false;clearTimeout(dwellTimer);
+ if(pose==='curious')settleToIdle();
+});
+reducedMotion.addEventListener('change',()=>{cancelAndReset();scheduleQuietBlink();});
+document.addEventListener('visibilitychange',()=>{cancelAndReset();hovered=false;scheduleQuietBlink();});
