@@ -32,20 +32,68 @@ document.querySelectorAll('img.official-buildscape').forEach(img=>{
  img.addEventListener('error',fallback);
  if(img.complete&&img.naturalWidth===0)fallback();
 });
-const avatarStage=$('avatar-stage');
+// Frame-based 3D render atlas. The original approved avatar remains the idle image.
+const avatarStage=$('avatar-stage'),avatarAtlas=$('avatar-atlas');
 const greetingStatus=$('avatar-announcement');
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-let greetingTimer;
-function greet(){
- if(avatarStage.classList.contains('is-greeting'))return;
- avatarStage.classList.add('is-greeting');
- greetingStatus.textContent='Kyro says hello!';
- clearTimeout(greetingTimer);
- greetingTimer=setTimeout(()=>{
-  avatarStage.classList.remove('is-greeting');
-  greetingStatus.textContent='';
- },reducedMotion.matches?2200:2900);
+const spriteUrl='assets/mascot-atlas.webp?v=9.2';
+const frames={
+ blink:[[1,120],[2,100],[1,100],[0,110]],
+ curious:[[1,130],[3,460],[1,140],[8,180]],
+ greeting:[[1,160],[4,170],[5,290],[6,240],[5,260],[6,240],[7,480],[8,230]]
+};
+let atlasReady=false,frameTimer=null,idleTimer=null,pose='idle',generation=0;
+const preload=new Image();
+function restoreIdle(){
+ generation++;
+ clearTimeout(frameTimer);
+ frameTimer=null;
+ pose='idle';
+ avatarStage.dataset.pose='idle';
+ avatarStage.classList.remove('show-atlas');
+ avatarAtlas.dataset.frame='0';
+ greetingStatus.textContent='';
 }
-avatarStage.addEventListener('click',greet);
-avatarStage.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')greet();});
-avatarStage.addEventListener('focus',()=>{if(avatarStage.matches(':focus-visible'))greet();});
+function playPose(name){
+ if(!frames[name])return;
+ if(name!=='greeting'&&pose!=='idle')return;
+ if(name==='greeting'&&pose==='greeting')return;
+ restoreIdle();
+ pose=name;
+ avatarStage.dataset.pose=name;
+ if(name==='greeting')greetingStatus.textContent='Kyro says hello!';
+ const cycle=generation;
+ if(reducedMotion.matches||!atlasReady){
+  if(name==='greeting')frameTimer=setTimeout(restoreIdle,1600);else restoreIdle();
+  return;
+ }
+ avatarStage.classList.add('show-atlas');
+ let index=0;
+ function step(){
+  if(cycle!==generation||document.hidden)return restoreIdle();
+  if(index>=frames[name].length)return restoreIdle();
+  const [frame,duration]=frames[name][index++];
+  avatarAtlas.dataset.frame=String(frame);
+  frameTimer=setTimeout(step,duration);
+ }
+ step();
+}
+function scheduleIdle(){
+ clearTimeout(idleTimer);
+ if(reducedMotion.matches||!atlasReady||document.hidden)return;
+ idleTimer=setTimeout(()=>{if(pose==='idle')playPose('blink');scheduleIdle();},8200);
+}
+preload.onload=()=>{
+ if(preload.naturalWidth!==preload.naturalHeight||preload.naturalWidth<300||preload.naturalWidth%3!==0)return;
+ avatarAtlas.style.backgroundImage='url("'+spriteUrl+'")';
+ atlasReady=true;
+ avatarStage.dataset.atlasReady='true';
+ scheduleIdle();
+};
+preload.onerror=()=>{atlasReady=false;avatarStage.dataset.atlasReady='false';restoreIdle();};
+preload.src=spriteUrl;
+avatarStage.addEventListener('click',()=>playPose('greeting'));
+avatarStage.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'&&!reducedMotion.matches)playPose('curious');});
+avatarStage.addEventListener('focus',()=>{if(avatarStage.matches(':focus-visible')&&!reducedMotion.matches)playPose('curious');});
+reducedMotion.addEventListener('change',()=>{restoreIdle();scheduleIdle();});
+document.addEventListener('visibilitychange',()=>{restoreIdle();scheduleIdle();});
