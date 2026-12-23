@@ -25,3 +25,25 @@ tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>selectSkill(tab.dataset.
 function filterProjects(key,focus=false){let n=0;projects.forEach(project=>{project.hidden=key!=='all'&&!project.dataset.caps.split(' ').includes(key);if(!project.hidden)n++;});filterButtons.forEach(button=>{const active=button.dataset.filter===key;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));if(active&&focus)button.focus();});$('project-count').textContent=n+(n===1?' project':' projects');}
 filterButtons.forEach(button=>button.addEventListener('click',()=>filterProjects(button.dataset.filter)));
 $('filter-related').addEventListener('click',()=>{filterProjects(skills[activeSkill].filter,true);$('projects').scrollIntoView({block:'start'});});
+
+// A public project icon may fail to load; retain the original local mark as a fallback.
+document.querySelectorAll('img.official-buildscape').forEach(img=>{
+ const fallback=()=>{if(img.getAttribute('src')!=='assets/buildscape.svg')img.src='assets/buildscape.svg';};
+ img.addEventListener('error',fallback);
+ if(img.complete&&img.naturalWidth===0)fallback();
+});
+const avatarStage=$('avatar-stage'),avatarReplay=$('avatar-replay');
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+function syncMotionPreference(){
+ avatarReplay.disabled=reducedMotion.matches;
+ avatarReplay.querySelector('span').textContent=reducedMotion.matches?'Motion off':'Replay animation';
+ if(reducedMotion.matches)avatarStage.classList.remove('avatar-animate');
+}
+avatarReplay.addEventListener('click',()=>{
+ if(reducedMotion.matches)return;
+ avatarStage.classList.remove('avatar-animate');
+ void avatarStage.offsetWidth;
+ avatarStage.classList.add('avatar-animate');
+});
+reducedMotion.addEventListener('change',syncMotionPreference);
+syncMotionPreference();

@@ -6,8 +6,8 @@
 <meta name="description" content="KyroXova - software, systems, interfaces and Minecraft projects. Explore my skills and selected work.">
 <meta name="color-scheme" content="dark">
 <title>KyroXova · Developer workbench</title>
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=7.1">
+<script src="app.js?v=7.1" defer></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -26,8 +26,8 @@
 <div class="actions"><a class="primary" href="#skills">Explore my skills <span aria-hidden="true">↓</span></a><a class="outline" href="#projects">View projects ↗</a></div>
 </div>
 <div class="hero-art">
-<div class="avatar-stage"><img src="avatar.png" alt="Kyro's expressive jewel-glass builder avatar, winking, with a voxel grass block and a code symbol." width="1254" height="1254"><span class="corner-code" aria-hidden="true">&lt;/&gt;</span></div>
-<div class="identity-caption"><span><b></b> KYROXOVA</span><span>BUILDER PROFILE / 01</span></div>
+<div class="avatar-stage avatar-animate" id="avatar-stage"><img src="avatar.png" alt="Kyro's expressive jewel-glass builder avatar, winking, with a voxel grass block and a code symbol." width="1254" height="1254"><span class="corner-code" aria-hidden="true">&lt;/&gt;</span></div>
+<div class="identity-caption"><span><b></b> KYROXOVA</span><button type="button" class="avatar-replay" id="avatar-replay" aria-label="Replay avatar animation"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6a7 7 0 1 0 1 8M16 2v4h-4"/></svg><span>Replay animation</span></button></div>
 </div>
 </section>
 
@@ -51,9 +51,9 @@
 </div>
 <div class="evidence"><span class="evidence-marker" aria-hidden="true">↗</span><div><p class="small-label">RELATED WORK</p><p id="skill-evidence">I design interactions around how players naturally use a tool. In BuildScape, that means making settings intuitive inside the game. A private add-on explores the distinct feel of a notepad interface.</p><a id="skill-link" href="https://github.com/HoYin1600p/Buildscape">Explore the source ↗</a></div></div>
 <div class="ui-showcase" id="ui-showcase" aria-label="UI and UX examples">
-<article class="ui-piece ui-build"><svg viewBox="0 0 70 62" fill="none" aria-hidden="true"><rect x="5" y="5" width="60" height="52" rx="7" fill="#263c31" stroke="#a5cf94"/><path d="M5 17h60" stroke="#a5cf94" opacity=".5"/><circle cx="12" cy="11" r="2" fill="#a5cf94"/><path d="M12 25h20m-20 12h16m-16 12h24" stroke="#c6e7ad" stroke-width="2.5" stroke-linecap="round"/><rect x="40" y="21" width="17" height="9" rx="4.5" fill="#7ea968"/><circle cx="52" cy="25.5" r="3" fill="#e6f4d2"/><rect x="40" y="33" width="17" height="9" rx="4.5" fill="#4b6652"/><circle cx="45" cy="37.5" r="3" fill="#b2ceb0"/><path d="M40 49h17" stroke="#8eb680" stroke-linecap="round" stroke-width="2"/><circle cx="49" cy="49" r="3" fill="#d8edb4"/></svg><div><span class="ui-label">In-game configuration</span><h4>BuildScape</h4><p>Clear settings, readable controls and intuitive configuration feedback across game versions.</p></div></article>
-<article class="ui-piece ui-notes"><svg viewBox="0 0 70 62" fill="none" aria-hidden="true"><rect x="16" y="4" width="43" height="54" rx="5" fill="#a87791" stroke="#f4c3d6"/><rect x="22" y="9" width="31" height="44" rx="3" fill="#f0c9be"/><path d="M29 17h17m-17 8h14m-14 8h17m-17 8h11" stroke="#9e738c" stroke-width="1.6" stroke-linecap="round"/><path d="M13 16h10m-10 12h10m-10 12h10m-10 10h10" stroke="#694761" stroke-width="3" stroke-linecap="round"/><path d="m47 6 7-1v18l-4-4-3 4z" fill="#bd9ce4"/></svg><div><span class="ui-label">Interface design</span><h4>Private Minecraft add-on</h4><p>Notepad-inspired visual components that make an in-game notes tool feel familiar and natural.</p></div></article>
-<p class="ui-caption">Illustrative interface motifs, not screenshots.</p></div>
+<article class="ui-piece ui-build"><img class="ui-badge official-buildscape" src="https://cdn.modrinth.com/data/9qweL5rw/8e82417f214ba3e91e3411b2c33fc5d671cc57f6_96.webp" width="52" height="52" alt="BuildScape icon"><div><span class="ui-label">In-game configuration</span><h4>BuildScape</h4><p>Clear settings, readable controls and intuitive configuration feedback across game versions.</p></div></article>
+<article class="ui-piece ui-notes"><svg width="52" height="52" class="ui-badge" viewBox="0 0 70 62" fill="none" aria-hidden="true"><rect x="16" y="4" width="43" height="54" rx="5" fill="#a87791" stroke="#f4c3d6"/><rect x="22" y="9" width="31" height="44" rx="3" fill="#f0c9be"/><path d="M29 17h17m-17 8h14m-14 8h17m-17 8h11" stroke="#9e738c" stroke-width="1.6" stroke-linecap="round"/><path d="M13 16h10m-10 12h10m-10 12h10m-10 10h10" stroke="#694761" stroke-width="3" stroke-linecap="round"/><path d="m47 6 7-1v18l-4-4-3 4z" fill="#bd9ce4"/></svg><div><span class="ui-label">Interface design</span><h4>Private Minecraft add-on</h4><p>Notepad-inspired visual components that make an in-game notes tool feel familiar and natural.</p></div></article>
+</div>
 <button type="button" class="filter-related" id="filter-related">Show related projects ↓</button>
 </div>
 </div>
@@ -67,7 +67,7 @@
 <span id="project-count" role="status">5 projects</span></div>
 <div class="project-grid">
 <article class="project glass project-buildscape" data-caps="interface automation minecraft">
-<div class="project-visual"><img src="assets/buildscape.svg" alt="" width="240" height="150" loading="lazy"><div class="visual-meta"><span class="project-kind">Minecraft mod</span><span class="project-tag">Building &amp; decoration</span></div></div>
+<div class="project-visual"><img class="official-buildscape project-icon" src="https://cdn.modrinth.com/data/9qweL5rw/8e82417f214ba3e91e3411b2c33fc5d671cc57f6_96.webp" alt="BuildScape icon" width="96" height="96" loading="lazy"><div class="visual-meta"><span class="project-kind">Minecraft mod</span><span class="project-tag">Building &amp; decoration</span></div></div>
 <div class="project-body"><h3>BuildScape</h3><p class="role">Developer &amp; contributor</p><p class="project-desc">Expand the possibilities of Minecraft building with decorative blocks, creative gameplay tools and an in-game configuration interface.</p>
 <div class="project-chips"><span>Java</span><span>Game UI</span><span>Cross-version</span></div>
 <details><summary>How it works</summary><p>My work spans gameplay, configuration UI, compatibility and release quality across versions and loaders.</p></details>
