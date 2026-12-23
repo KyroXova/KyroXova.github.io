@@ -6,9 +6,9 @@
 <meta name="description" content="KyroXova - software, systems, interfaces and Minecraft projects. Explore my skills and selected work.">
 <meta name="color-scheme" content="dark">
 <title>KyroXova · Developer workbench</title>
-<link rel="stylesheet" href="design-system.css?v=8.1">
-<link rel="stylesheet" href="style.css?v=8.1">
-<script src="app.js?v=8.1" defer></script>
+<link rel="stylesheet" href="design-system.css?v=9.2">
+<link rel="stylesheet" href="style.css?v=9.2">
+<script src="app.js?v=9.2" defer></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -27,15 +27,9 @@
 <div class="actions"><a class="primary" href="#skills">Explore my skills <span aria-hidden="true">↓</span></a><a class="outline" href="#projects">View projects ↗</a></div>
 </div>
 <div class="hero-art">
-<button class="avatar-stage" id="avatar-stage" type="button" aria-label="Say hello to Kyro mascot" title="Say hello to Kyro">
-<img src="avatar.png" alt="" width="1254" height="1254">
-<svg class="avatar-hand" viewBox="0 0 100 116" width="100" height="116" aria-hidden="true" fill="none">
-<defs><linearGradient id="hand-glass" x1="22" y1="98" x2="82" y2="12" gradientUnits="userSpaceOnUse"><stop stop-color="#087cae"/><stop offset=".35" stop-color="#1ebad5" stop-opacity=".93"/><stop offset=".65" stop-color="#6679e8" stop-opacity=".93"/><stop offset="1" stop-color="#f5b9f2"/></linearGradient><linearGradient id="hand-edge" x1="25" y1="105" x2="78" y2="8" gradientUnits="userSpaceOnUse"><stop stop-color="#4af3ec"/><stop offset=".5" stop-color="#d3f5ff"/><stop offset="1" stop-color="#ffb9ed"/></linearGradient></defs>
-<path d="M43 108C36 103 35 92 31 85L13 63C9 57 13 49 20 49C24 49 28 52 33 58L37 63L31 23C30 16 34 12 40 13C45 14 47 18 48 24L52 48L54 14C54 7 59 4 65 6C70 7 72 11 72 17L70 48L76 27C78 21 83 19 88 22C94 25 94 30 92 36L87 63C85 79 78 94 69 108L43 108Z" fill="url(#hand-glass)" stroke="url(#hand-edge)" stroke-width="2.6" stroke-linejoin="round"/>
-<path d="M43 103C41 91 38 84 31 75M39 20L45 52M62 12L60 45M84 28L77 52" stroke="#d9fbff" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M44 69C52 62 65 61 74 67" stroke="#c7ecff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
-<path d="M44 108H68" stroke="#ffa9e7" stroke-width="3" stroke-linecap="round"/>
-</svg>
+<button class="avatar-stage" id="avatar-stage" type="button" aria-label="Say hello to Kyro mascot" title="Say hello to Kyro" data-pose="idle">
+<img class="avatar-original" src="avatar.png" alt="" width="1254" height="1254">
+<span class="avatar-atlas" id="avatar-atlas" aria-hidden="true" data-frame="0"></span>
 <span class="avatar-greeting" aria-hidden="true">Hey!</span>
 <span class="corner-code" aria-hidden="true">&lt;/&gt;</span>
 </button>
