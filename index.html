@@ -36,7 +36,7 @@
 <div class="workbench glass">
 <div class="tabs" role="tablist" aria-label="Skill explorer" aria-orientation="vertical">
 <button type="button" id="tab-interface" role="tab" aria-controls="skill-panel" aria-selected="true" data-skill="interface"><span class="tab-icon violet" aria-hidden="true">✧</span><span>UI / UX<small>Interface engineering</small></span><span aria-hidden="true">›</span></button>
-<button type="button" id="tab-systems" role="tab" aria-controls="skill-panel" aria-selected="false" tabindex="-1" data-skill="systems"><span class="tab-icon blue" aria-hidden="true">⌘</span><span>Systems &amp; DSA<small>Problem decomposition</small></span><span aria-hidden="true">›</span></button>
+<button type="button" id="tab-systems" role="tab" aria-controls="skill-panel" aria-selected="false" tabindex="-1" data-skill="systems"><span class="tab-icon blue" aria-hidden="true">⌘</span><span>System Design<small>Problem decomposition</small></span><span aria-hidden="true">›</span></button>
 <button type="button" id="tab-automation" role="tab" aria-controls="skill-panel" aria-selected="false" tabindex="-1" data-skill="automation"><span class="tab-icon teal" aria-hidden="true">↻</span><span>Automation<small>Builds &amp; infrastructure</small></span><span aria-hidden="true">›</span></button>
 <button type="button" id="tab-minecraft" role="tab" aria-controls="skill-panel" aria-selected="false" tabindex="-1" data-skill="minecraft"><span class="tab-icon green" aria-hidden="true">▧</span><span>Minecraft<small>Gameplay &amp; tools</small></span><span aria-hidden="true">›</span></button>
 <button type="button" id="tab-toolkit" role="tab" aria-controls="skill-panel" aria-selected="false" tabindex="-1" data-skill="toolkit"><span class="tab-icon pink" aria-hidden="true">⌨</span><span>Languages &amp; tools<small>Choose the right fit</small></span><span aria-hidden="true">›</span></button>
@@ -49,7 +49,7 @@
 <div><h4>Techniques &amp; goals</h4><ul id="skill-techniques"><li>Responsive layouts and clear visual hierarchy</li><li>Contextual feedback and interactive guidance</li><li>Turn complex workflows into manageable steps</li></ul></div>
 <div><h4>Tools I reach for</h4><div class="skill-tools" id="skill-tools"><span>Figma</span><span>HTML / CSS</span><span>React</span><span>TypeScript</span></div></div>
 </div>
-<div class="evidence"><span class="evidence-marker" aria-hidden="true">↗</span><div><p class="small-label">RELATED WORK</p><p id="skill-evidence">LootGameSolver provides in-world holographic puzzle hints, so guidance appears where players need it.</p><a id="skill-link" href="https://github.com/KyroXova/LootGameSolver">Explore the source ↗</a></div></div>
+<div class="evidence"><span class="evidence-marker" aria-hidden="true">↗</span><div><p class="small-label">RELATED WORK</p><p id="skill-evidence">BuildScape’s configuration screen is an example of organizing options in a Minecraft interface.</p><a id="skill-link" href="https://github.com/HoYin1600p/Buildscape">Explore the source ↗</a></div></div>
 <button type="button" class="filter-related" id="filter-related">Show related projects ↓</button>
 </div>
 </div>
@@ -57,30 +57,35 @@
 </section>
 
 <section id="projects" class="section" aria-labelledby="projects-heading">
-<div class="heading"><div><p class="eyebrow">02 / BUILD LOG</p><h2 id="projects-heading">Projects with a purpose.</h2></div><p>Real code and real use cases. Open a project to see the problem, approach and source.</p></div>
+<div class="heading"><div><p class="eyebrow">02 / BUILD LOG</p><h2 id="projects-heading">Projects with a purpose.</h2></div><p>Real projects and use cases. Open each project to see its problem, approach and public source where available.</p></div>
 <div class="project-controls" role="group" aria-label="Filter projects">
 <button type="button" class="filter active" data-filter="all" aria-pressed="true">All projects</button><button type="button" class="filter" data-filter="interface" aria-pressed="false">UI / UX</button><button type="button" class="filter" data-filter="systems" aria-pressed="false">Systems</button><button type="button" class="filter" data-filter="automation" aria-pressed="false">Automation</button><button type="button" class="filter" data-filter="minecraft" aria-pressed="false">Minecraft</button>
-<span id="project-count" role="status">3 projects</span></div>
+<span id="project-count" role="status">4 projects</span></div>
 <div class="project-grid">
-<article class="project glass" data-caps="systems automation minecraft">
+<article class="project glass" data-caps="interface automation minecraft">
 <div class="art terrain" aria-hidden="true"><svg viewBox="0 0 240 110" fill="none"><g stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="m65 54 55-30 55 30-55 31zM65 54v18l55 31 55-31V54M120 85v18M92 39V25l28-15 28 15v14M92 25l28 15 28-15M120 40v14" /><path d="m88 66 55-30m-23 48 55-30" opacity=".4"/></g></svg><span>01 / BUILD</span></div>
 <div class="project-body"><p class="label">OPEN SOURCE · MINECRAFT</p><h3>BuildScape</h3><p class="role">Developer &amp; contributor · Frosty Studios</p><p>Building and decoration, gameplay features, version compatibility and release improvements.</p>
-<details><summary>Read project details</summary><dl><dt>Challenge</dt><dd>Deliver useful building features across Minecraft versions and mod loaders.</dd><dt>My work</dt><dd>Gameplay systems, compatibility fixes, build tooling, performance and release quality with the team.</dd></dl></details>
+<details><summary>Read project details</summary><dl><dt>Challenge</dt><dd>Deliver useful building features across Minecraft versions and mod loaders.</dd><dt>My work</dt><dd>Gameplay systems, compatibility fixes, build tooling, performance and release quality with the team. The configuration screen is a visible example of the interface design I value.</dd></dl></details>
 <div class="project-links"><a href="https://github.com/HoYin1600p/Buildscape">Source ↗</a><a href="https://modrinth.com/mod/buildscape_mod">Modrinth</a><a href="https://www.curseforge.com/minecraft/mc-mods/buildscape">CurseForge</a></div></div>
 </article>
-<article class="project glass" data-caps="systems minecraft">
+<article class="project glass" data-caps="minecraft">
 <div class="art portal" aria-hidden="true"><svg viewBox="0 0 240 110" fill="none"><g stroke="currentColor" stroke-width="1.5"><rect x="95" y="12" width="50" height="84" rx="7"/><rect x="103" y="20" width="34" height="68" rx="4" opacity=".55"/><path d="M80 55H49m111 0h31m-47-30 30-14m-30 74 30 14" opacity=".55"/><circle cx="49" cy="55" r="4"/><circle cx="191" cy="55" r="4"/><path d="m113 55 5 5 10-12" stroke-width="2.5"/></g></svg><span>02 / ACCESS</span></div>
 <div class="project-body"><p class="label">SERVER UTILITY · MINECRAFT</p><h3>DimToggle</h3><p class="role">Configurable dimension access control</p><p>Timed locks, player and group allowlists, permission integration and safe portal routing.</p>
 <details><summary>Read project details</summary><dl><dt>Challenge</dt><dd>Give server operators flexible control over dimension access.</dd><dt>Approach</dt><dd>Configurable rules and permission-aware access, while keeping portal routing safe across multiple loaders.</dd></dl></details>
 <div class="project-links"><a href="https://github.com/KyroXova/DimToggle">Source ↗</a><a href="https://modrinth.com/project/dimtoggle">Modrinth</a><a href="https://www.curseforge.com/minecraft/mc-mods/dimtoggle">CurseForge</a></div></div>
 </article>
-<article class="project glass" data-caps="interface systems minecraft">
+<article class="project glass" data-caps="minecraft">
 <div class="art puzzle" aria-hidden="true"><svg viewBox="0 0 240 110" fill="none"><g stroke="currentColor" stroke-width="1.5"><rect x="82" y="17" width="76" height="76" rx="5"/><path d="M107 17v76m26-76v76M82 42h76M82 68h76" opacity=".45"/><path d="M95 30l25 25 25 26M145 30l-25 25-25 26" stroke-width="2"/><circle cx="120" cy="55" r="7" fill="currentColor"/></g></svg><span>03 / SOLVE</span></div>
 <div class="project-body"><p class="label">CLIENT UTILITY · GT: NEW HORIZONS</p><h3>LootGameSolver</h3><p class="role">Minecraft 1.7.10 · Puzzle visualization</p><p>Puzzle solvers, in-world holographic hints and experimental exploration tools.</p>
 <details><summary>Read project details</summary><dl><dt>Challenge</dt><dd>Make puzzle-solving guidance useful within the game rather than on a separate reference screen.</dd><dt>Approach</dt><dd>Combine solver logic with contextual holographic visualization and client-side tools.</dd></dl></details>
 <div class="project-links"><a href="https://github.com/KyroXova/LootGameSolver">Source ↗</a><a href="https://modrinth.com/project/lootgamesolver">Modrinth</a><a href="https://www.curseforge.com/minecraft/mc-mods/lootgamesolver">CurseForge</a></div></div>
 </article>
+<article class="project glass" data-caps="systems automation">
+<div class="art fleet" aria-hidden="true"><svg viewBox="0 0 240 110" fill="none"><g stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="96" y="12" width="48" height="26" rx="5"/><rect x="32" y="73" width="40" height="23" rx="4"/><rect x="100" y="73" width="40" height="23" rx="4"/><rect x="168" y="73" width="40" height="23" rx="4"/><path d="M120 38v18M52 73V56h136v17M120 56v17"/><circle cx="120" cy="56" r="4" fill="currentColor"/></g></svg><span>04 / COORDINATE</span></div>
+<div class="project-body"><p class="label">PRIVATE PROJECT · AI COLLABORATION</p><h3>Sandbagged Fleets</h3><p class="role">System design &amp; coordination</p><p>A GitHub-based collaborative platform for AI agents to tackle complex tasks and deliver implementations through defined channels.</p><details><summary>Read project details</summary><dl><dt>Challenge</dt><dd>Reduce manual intervention across individual agent chats while keeping implementation, review and integration coordinated.</dd><dt>My work</dt><dd>I design the workflow and coordinate AI-assisted development: a lead routes scoped skills, integration, testing, review and finalization through defined channels.</dd></dl></details><p class="private-note">Private project · Public overview only</p></div>
+</article>
 </div>
+<dialog id="gallery-dialog" aria-labelledby="gallery-title"><div class="gallery-dialog-head"><h3 id="gallery-title">Project preview</h3><button type="button" id="gallery-close" aria-label="Close preview">×</button></div><img id="gallery-image" alt=""><p id="gallery-caption"></p></dialog>
 </section>
 <section id="process" class="section glass process" aria-labelledby="process-heading"><div><p class="eyebrow">03 / DEVELOPMENT PHILOSOPHY</p><h2 id="process-heading">Build in stages. Finish what I start.</h2><p>I care about useful functionality, clean execution, and understanding tradeoffs. I’ll learn a new language or framework if it’s the right tool to finish a project.</p></div><ol><li>Understand the problem</li><li>Design the system</li><li>Implement clearly</li><li>Test and refine</li><li>Ship and improve</li></ol></section>
 </main>
