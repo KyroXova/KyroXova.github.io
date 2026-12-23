@@ -32,18 +32,20 @@ document.querySelectorAll('img.official-buildscape').forEach(img=>{
  img.addEventListener('error',fallback);
  if(img.complete&&img.naturalWidth===0)fallback();
 });
-const avatarStage=$('avatar-stage'),avatarReplay=$('avatar-replay');
+const avatarStage=$('avatar-stage');
+const greetingStatus=$('avatar-announcement');
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-function syncMotionPreference(){
- avatarReplay.disabled=reducedMotion.matches;
- avatarReplay.querySelector('span').textContent=reducedMotion.matches?'Motion off':'Replay animation';
- if(reducedMotion.matches)avatarStage.classList.remove('avatar-animate');
+let greetingTimer;
+function greet(){
+ if(avatarStage.classList.contains('is-greeting'))return;
+ avatarStage.classList.add('is-greeting');
+ greetingStatus.textContent='Kyro says hello!';
+ clearTimeout(greetingTimer);
+ greetingTimer=setTimeout(()=>{
+  avatarStage.classList.remove('is-greeting');
+  greetingStatus.textContent='';
+ },reducedMotion.matches?2200:2900);
 }
-avatarReplay.addEventListener('click',()=>{
- if(reducedMotion.matches)return;
- avatarStage.classList.remove('avatar-animate');
- void avatarStage.offsetWidth;
- avatarStage.classList.add('avatar-animate');
-});
-reducedMotion.addEventListener('change',syncMotionPreference);
-syncMotionPreference();
+avatarStage.addEventListener('click',greet);
+avatarStage.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')greet();});
+avatarStage.addEventListener('focus',()=>{if(avatarStage.matches(':focus-visible'))greet();});

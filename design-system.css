@@ -1,0 +1,35 @@
+:root{
+  color-scheme:dark;
+  --font-body:Inter,"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-label:"Cascadia Code",ui-monospace,SFMono-Regular,Consolas,monospace;
+  --color-base:#0a1222;
+  --color-surface:#161f35;
+  --color-ink:#f4f5ff;
+  --color-muted:#c0ccdf;
+  --color-soft:#9aaac2;
+  --color-edge:#b2c4eb38;
+  --color-ice:#b6d4ff;
+  --color-lilac:#cfb7fd;
+  --color-mint:#9be9d6;
+  --color-rose:#f2b6d6;
+  --color-amber:#f2ca83;
+  --color-moss:#c7dfa0;
+  --glass-highlight:linear-gradient(135deg,#b8e9ff13,transparent 46%,#d2a9ff0c);
+  --glass-shadow:0 18px 54px #050b2038,inset 0 1px 0 #f5edff20;
+  --radius-shell:1.2rem;
+  --radius-card:.85rem;
+  --radius-control:.5rem;
+  --space-1:.35rem;
+  --space-2:.6rem;
+  --space-3:.9rem;
+  --space-4:1.25rem;
+  --text-label:.7rem;
+  --text-small:.8rem;
+  --text-body:.93rem;
+  --text-title:1.35rem;
+  --text-section:clamp(2rem,4vw,3.05rem);
+  --text-hero:clamp(3.1rem,6.7vw,6rem);
+  --motion-quick:160ms;
+  --motion-gentle:280ms;
+  --ease-soft:cubic-bezier(.22,.61,.36,1);
+}
