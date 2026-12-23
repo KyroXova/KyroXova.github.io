@@ -105,9 +105,9 @@ body{min-height:100vh;background-repeat:no-repeat}
 .ui-piece p{font-size:.76rem;line-height:1.4}
 .project-buildscape .project-visual img.project-icon{width:96px;height:96px;max-width:96px;margin-inline:1.35rem;object-fit:contain;background:#142421}
 .identity-caption{align-items:center}
-.avatar-replay{display:inline-flex;gap:.35rem;align-items:center;padding:.28rem .55rem;border:1px solid #c9b9ff66;border-radius:.42rem;color:#ead9ff;background:#252341a0;font:650 .68rem/1.3 var(--body);text-transform:none;letter-spacing:0}
-.avatar-replay:hover:not(:disabled){border-color:#ead9ff;background:#574969}
-.avatar-replay:disabled{opacity:.65;cursor:default}
+
+
+
 .avatar-stage img,.avatar-stage::after{animation:none}
 .avatar-stage.avatar-animate img{animation:kyro-float-v7 4.8s cubic-bezier(.45,0,.55,1) 1}
 .avatar-stage.avatar-animate::after{animation:kyro-glint-v7 4.8s ease-in-out 1}
@@ -116,3 +116,38 @@ body{min-height:100vh;background-repeat:no-repeat}
 @media(max-width:1050px){.ui-showcase{grid-template-columns:1fr}}
 @media(max-width:570px){.ui-piece{grid-template-columns:48px minmax(0,1fr)}.ui-piece .ui-badge{width:48px;height:48px;max-width:48px;max-height:48px}.project-buildscape .project-visual img.project-icon{margin-inline:1.1rem;max-width:94px;width:94px;height:94px}}
 @media(prefers-reduced-motion:reduce){.avatar-stage.avatar-animate img,.avatar-stage.avatar-animate::after{animation:none!important;transform:none!important}}
+
+/* Shared typography and glass tokens, used by both the site and the design kit. */
+:root{--body:var(--font-body,system-ui,sans-serif);--mono:var(--font-label,monospace);--ink:var(--color-ink,#f4f5ff);--muted:var(--color-muted,#c0ccdf);--line:var(--color-edge,#b2c4eb38);--accent:var(--color-ice,#b6d4ff);--teal:var(--color-mint,#9be9d6)}
+body{font-size:var(--text-body,.93rem);line-height:1.54}
+h1{font-size:var(--text-hero,6rem);font-weight:750;line-height:1.04;letter-spacing:-.055em}
+.heading h2,.process h2{font-size:var(--text-section,3rem);line-height:1.12;font-weight:720}
+.project h3{font-size:var(--text-title,1.35rem);line-height:1.24;font-weight:720}
+.intro,.skill-panel>p,.skill-details li,.evidence p:not(.small-label),.project p.project-desc{font-size:var(--text-body,.93rem);line-height:1.54;letter-spacing:0}
+.project .role,.project summary,.project-links a,.ui-piece p,.heading>p,.footer p:not(.eyebrow){font-size:var(--text-small,.8rem);line-height:1.45}
+.status,.eyebrow,.small-label,.label,.panel-index,.identity-caption{font-size:var(--text-label,.7rem);line-height:1.4}
+.glass{border-radius:var(--radius-shell,1.2rem);box-shadow:var(--glass-shadow,0 18px 54px #050b2038)}
+.hero-art,.project-visual,.skill-panel,.ui-piece{border-radius:var(--radius-card,.85rem)}
+.actions a,.filter-related,.filter,.project-links a{border-radius:var(--radius-control,.5rem)}
+@media(max-width:570px){.identity-caption{font-size:.62rem}}
+
+/* Avatar: a separate articulated glass mitten waves from the existing hand. */
+.avatar-stage{display:block;width:100%;padding:0;border:0;cursor:pointer;position:relative;overflow:hidden;text-align:initial}
+.avatar-stage img{animation:none!important;transform:none!important;transition:none}
+.avatar-stage::after{display:none}
+.avatar-stage .avatar-hand{position:absolute;z-index:2;left:75%;top:28%;width:17%;height:auto;opacity:0;pointer-events:none;transform:rotate(20deg) scale(.6);transform-origin:53% 94%;filter:drop-shadow(0 0 6px #60caff88)}
+.avatar-stage .avatar-greeting{position:absolute;z-index:3;top:9%;right:9%;font:750 clamp(.75rem,1.6vw,1.2rem)/1 var(--body);letter-spacing:-.04em;background:linear-gradient(140deg,#cfebffef,#e8bafaed);color:#20223d;padding:.55em .8em;border-radius:.65em;box-shadow:0 5px 20px #83b4fa65,inset 0 1px 0 #fff;border:1px solid #f6edff;opacity:0;transform:translateY(6px) scale(.9);pointer-events:none}
+.avatar-greeting::after{content:"";position:absolute;bottom:-4px;right:15px;width:9px;height:9px;background:#e4c5fa;transform:rotate(45deg);border-radius:1px}
+.avatar-stage.is-greeting .avatar-hand{animation:kyro-hand-wave 2.9s ease-in-out both}
+.avatar-stage.is-greeting .avatar-greeting{animation:kyro-hello 2.9s var(--ease-soft,ease) both}
+@keyframes kyro-hand-wave{0%{opacity:0;transform:rotate(45deg) scale(.45)}10%{opacity:1;transform:rotate(-14deg) scale(1)}25%{opacity:1;transform:rotate(21deg) scale(1)}40%{opacity:1;transform:rotate(-18deg) scale(1)}55%{opacity:1;transform:rotate(19deg) scale(1)}70%{opacity:1;transform:rotate(-12deg) scale(1)}87%{opacity:1;transform:rotate(4deg) scale(1)}100%{opacity:0;transform:rotate(36deg) scale(.5)}}
+@keyframes kyro-hello{0%{opacity:0;transform:translateY(6px) scale(.85)}15%,84%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(4px) scale(.9)}}
+.avatar-hint{color:var(--color-lilac,#cfb7fd);text-transform:none;letter-spacing:0;font-weight:650}
+.avatar-stage:hover,.avatar-stage:focus-visible{box-shadow:inset 0 0 0 2px #cfe8ff82}
+.visually-hidden{position:absolute!important;clip:rect(0 0 0 0);clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){
+.avatar-stage.is-greeting .avatar-hand{animation:none!important;opacity:1;transform:rotate(-8deg)!important}
+.avatar-stage.is-greeting .avatar-greeting{animation:none!important;opacity:1;transform:none!important}
+}
+.avatar-stage .avatar-hand{top:29%}
+.avatar-stage.is-greeting .corner-code{opacity:0}
