@@ -1,4 +1,4 @@
-# KyroXova — Developer workbench
+# KyroXova - Developer workbench
 
 Personal, responsive portfolio for KyroXova. The site includes an interactive skill explorer, filterable project case studies and links to public work, plus the approved personal avatar.
 
