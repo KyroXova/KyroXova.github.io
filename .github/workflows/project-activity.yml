@@ -1,0 +1,45 @@
+name: Refresh public project activity
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-project-activity
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.repository == 'KyroXova/KyroXova.github.io'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Collect public authored commit totals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/refresh_project_activity.py
+      - name: Publish refreshed calendar data
+        run: |
+          cp assets/project-activity.json "$RUNNER_TEMP/project-activity.json"
+          git restore -- assets/project-activity.json
+          if git ls-remote --exit-code --heads origin project-activity-data >/dev/null; then
+            git fetch origin project-activity-data
+            git switch --detach FETCH_HEAD
+          else
+            git switch --orphan project-activity-data
+          fi
+          mkdir -p assets
+          cp "$RUNNER_TEMP/project-activity.json" assets/project-activity.json
+          git add -- assets/project-activity.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh public project activity'
+          git push origin HEAD:project-activity-data
